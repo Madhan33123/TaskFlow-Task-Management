@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow | Task Management</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">✓</div><div><b>TaskFlow</b><small>WORKSPACE</small></div></div>
+    <div class="workspace"><div class="avatar">JD</div><div><b>Jordan Davis</b><small>Personal workspace</small></div><span>⌄</span></div>
+    <p class="nav-label">WORKSPACE</p>
+    <nav>
+      <button class="nav active" data-filter="all"><span>▦</span> Overview <em id="navAll">0</em></button>
+      <button class="nav" data-filter="today"><span>◷</span> My Day</button>
+      <button class="nav" data-filter="upcoming"><span>▣</span> Upcoming</button>
+      <button class="nav" data-filter="completed"><span>✓</span> Completed</button>
+    </nav>
+    <p class="nav-label">MANAGE</p>
+    <button class="nav" id="categoriesBtn"><span>◈</span> Categories</button>
+    <div class="sidebar-bottom"><div class="upgrade"><div class="spark">✦</div><b>Stay on top of work</b><p>Small steps every day lead to big results.</p><button id="focusBtn">Explore focus tips →</button></div><div class="profile"><div class="avatar">JD</div><div><b>Jordan Davis</b><small>Demo account</small></div><span>•••</span></div></div>
+  </aside>
+  <main class="main">
+    <header><div class="crumb">Workspace <span>/</span> <b id="crumbTitle">Overview</b></div><div class="header-right"><span class="date-pill" id="todayDate"></span><button class="icon-btn" title="Notifications">♧</button><div class="avatar small">JD</div></div></header>
+    <section class="welcome"><div><p class="eyebrow">YOUR PRODUCTIVITY SPACE</p><h1 id="pageTitle">Good evening, Jordan <span>✦</span></h1><p class="sub" id="pageSubtitle">Here's what's happening with your tasks today.</p></div><button class="primary" id="addTaskBtn">＋ <span>New task</span></button></section>
+    <section class="stats">
+      <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon purple">▦</span></div><strong id="totalCount">0</strong><small><i class="dot purple-dot"></i> Across all projects</small></article>
+      <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon blue">◷</span></div><strong id="progressCount">0</strong><small><i class="dot blue-dot"></i> Keep the momentum</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><strong id="completedCount">0</strong><small><i class="dot green-dot"></i> Great work so far</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Overdue</span><span class="stat-icon orange">⚑</span></div><strong id="overdueCount">0</strong><small><i class="dot orange-dot"></i> Needs your attention</small></article>
+    </section>
+    <section class="content-grid">
+      <div class="tasks-panel">
+        <div class="panel-heading"><div><h2 id="listTitle">My tasks</h2><p id="listSubtitle">Manage and track your daily activities</p></div><div class="filters"><button class="filter active" data-status="all">All</button><button class="filter" data-status="active">Active</button><button class="filter" data-status="completed">Done</button></div></div>
+        <div class="toolbar"><div class="search">⌕ <input id="searchInput" placeholder="Search tasks..."></div><select id="sortSelect"><option value="date">Sort: Due date</option><option value="priority">Sort: Priority</option><option value="name">Sort: Name</option></select></div>
+        <div id="taskList" class="task-list"></div>
+        <div class="list-footer"><span id="showingText">Showing tasks</span><span>Changes are saved in this browser</span></div>
+      </div>
+      <aside class="right-column">
+        <div class="progress-card"><div class="panel-heading"><div><h3>Weekly progress</h3><p>Your consistency matters</p></div><span class="more">•••</span></div><div class="progress-number"><strong id="completionRate">0%</strong><span>completion rate</span></div><div class="progress-track"><div id="progressBar"></div></div><div class="progress-legend"><span><i class="dot green-dot"></i> Completed</span><span id="progressDetail">0 of 0 tasks</span></div></div>
+        <div class="priority-card"><div class="panel-heading"><div><h3>Priority focus</h3><p>Tasks that need attention</p></div><span class="more">•••</span></div><div id="priorityList"></div></div>
+        <div class="quote-card"><span>✦ DAILY REMINDER</span><p>“The secret of getting ahead is getting started.”</p><small>— Mark Twain</small></div>
+      </aside>
+    </section>
+    <footer>© 2026 TaskFlow. Built for better days. <span>Demo project · Sample data</span></footer>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop">
+  <form class="modal" id="taskForm">
+    <div class="modal-head"><div><p class="eyebrow">TASK DETAILS</p><h2 id="modalTitle">Create a new task</h2></div><button type="button" class="close" id="closeModal">×</button></div>
+    <label>Task name <input id="taskName" required maxlength="80" placeholder="e.g. Prepare project presentation"></label>
+    <label>Description <textarea id="taskDescription" rows="3" placeholder="Add a few details..."></textarea></label>
+    <div class="form-row"><label>Due date <input id="taskDate" type="date" required></label><label>Priority <select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></label></div>
+    <label>Category <select id="taskCategory"><option>Work</option><option>Personal</option><option>Study</option><option>Health</option><option>Finance</option></select></label>
+    <div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button class="primary" type="submit" id="saveTaskBtn">Create task</button></div>
+  </form>
+</div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body></html>
